@@ -181,8 +181,8 @@ function avatarHTML(nombre, claseExtra = '') {
 
 // ── Chips de nivel ────────────────────────────
 
-// ── Paleta de chips (hash por valor) ─────────
-// 8 pares fondo/texto que se asignan por hash del string
+// ── Paleta de chips ───────────────────────────
+// 12 pares fondo/texto — se asignan por posición en lista o hash del string
 const _CHIP_PALETA = [
   { bg:'#dbeafe', tx:'#1e40af' }, // azul
   { bg:'#dcfce7', tx:'#15803d' }, // verde
@@ -192,34 +192,47 @@ const _CHIP_PALETA = [
   { bg:'#ccfbf1', tx:'#0f766e' }, // teal
   { bg:'#fef9c3', tx:'#92400e' }, // amarillo
   { bg:'#e0e7ff', tx:'#3730a3' }, // índigo
+  { bg:'#fee2e2', tx:'#b91c1c' }, // rojo suave
+  { bg:'#d1fae5', tx:'#065f46' }, // esmeralda
+  { bg:'#fdf4ff', tx:'#86198f' }, // fucsia
+  { bg:'#e0f2fe', tx:'#0369a1' }, // celeste
 ];
 
-function _chipHash(str) {
-  if (!str) return 0;
-  let h = 0;
-  for (let i = 0; i < str.length; i++) h = str.charCodeAt(i) + ((h << 5) - h);
-  return Math.abs(h) % _CHIP_PALETA.length;
+// _chipListas: registro de listas conocidas para asignar color por posición
+const _chipListas = {};
+
+function chipRegistrarLista(clave, lista) {
+  _chipListas[clave] = lista;
 }
 
-function chipColor(valor) {
-  return _CHIP_PALETA[_chipHash(valor)];
+function chipColor(valor, clave) {
+  if (!valor) return _CHIP_PALETA[0];
+  // Si hay lista registrada para esta clave, usar posición
+  if (clave && _chipListas[clave]) {
+    const idx = _chipListas[clave].indexOf(valor);
+    if (idx >= 0) return _CHIP_PALETA[idx % _CHIP_PALETA.length];
+  }
+  // Fallback: hash del string
+  let h = 0;
+  for (let i = 0; i < valor.length; i++) h = valor.charCodeAt(i) + ((h << 5) - h);
+  return _CHIP_PALETA[Math.abs(h) % _CHIP_PALETA.length];
 }
 
 function chipNivel(nivel) {
   if (!nivel) return '';
-  const c = chipColor(nivel);
+  const c = chipColor(nivel, 'niveles');
   return `<span class="chip" style="background:${c.bg};color:${c.tx}">${nivel}</span>`;
 }
 
 function chipPista(pista) {
   if (!pista) return '';
-  const c = chipColor(pista);
+  const c = chipColor(pista, 'pistas');
   return `<span class="chip" style="background:${c.bg};color:${c.tx}">${pista}</span>`;
 }
 
 function chipMonitor(monitor) {
   if (!monitor) return '';
-  const c = chipColor(monitor);
+  const c = chipColor(monitor, 'monitores');
   return `<span class="chip" style="background:${c.bg};color:${c.tx}">👤 ${monitor}</span>`;
 }
 

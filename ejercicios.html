@@ -421,6 +421,7 @@ async function init() {
   const cfg = await getConfigMultiple(['niveles','tipos']);
   if (cfg.niveles && cfg.niveles.length) _cfgNiveles = cfg.niveles;
   if (cfg.tipos   && cfg.tipos.length)   _cfgTipos   = cfg.tipos;
+  chipRegistrarLista('niveles', _cfgNiveles);
   fillFiltroNivel();
 
   await cargar();

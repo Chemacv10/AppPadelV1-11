@@ -310,6 +310,10 @@ function confirmarNuevo(clave) {
   if (fn) { const c=fn.value; fn.innerHTML='<option value="">Todos</option>'+_cfgNiveles.map(v=>`<option value="${v}">${v}</option>`).join(''); if(c)fn.value=c; }
   if (fp) { const c=fp.value; fp.innerHTML='<option value="">Todas</option>'+_cfgPistas.map(v=>`<option value="${v}">${v}</option>`).join(''); if(c)fp.value=c; }
   if (fm) { const c=fm.value; fm.innerHTML='<option value="">Todos</option>'+_cfgMonitores.map(v=>`<option value="${v}">${v}</option>`).join(''); if(c)fm.value=c; }
+  // Actualizar listas de chips
+  chipRegistrarLista('pistas',    _cfgPistas);
+  chipRegistrarLista('monitores', _cfgMonitores);
+  chipRegistrarLista('niveles',   _cfgNiveles);
 
   // Ocultar inline
   cancelarNuevo(clave);
@@ -577,6 +581,9 @@ async function init() {
   _cfgPistas    = cfg.pistas    || [];
   _cfgMonitores = cfg.monitores || [];
   if (cfg.niveles && cfg.niveles.length) _cfgNiveles = cfg.niveles;
+  chipRegistrarLista('pistas',    _cfgPistas);
+  chipRegistrarLista('monitores', _cfgMonitores);
+  chipRegistrarLista('niveles',   _cfgNiveles);
   fillDropdowns();
 }
 

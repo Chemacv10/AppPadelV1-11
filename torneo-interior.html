@@ -273,6 +273,7 @@ function renderClasificacion(partidos, participantes) {
 // ── Render partido ────────────────────────────
 function renderPartido(p) {
   const validado = p.resultado_a != null;
+  const finalizado = _torneo.estado === 'finalizado';
   const idA=`ra-${p.id}`, idB=`rb-${p.id}`;
   return `<div class="partido">
     <div class="par-row">
@@ -282,13 +283,15 @@ function renderPartido(p) {
     </div>
     <div class="res-box">
       <input class="res-input ${validado?'ok':''}" id="${idA}" value="${validado?p.resultado_a:0}"
-        ${validado?'readonly':''} onfocus="if(!this.readOnly&&this.value=='0')this.value=''" onblur="if(this.value==='')this.value='0'">
+        ${validado||finalizado?'readonly':''} onfocus="if(!this.readOnly&&this.value=='0')this.value=''" onblur="if(this.value==='')this.value='0'">
       <span class="res-dash">—</span>
       <input class="res-input ${validado?'ok':''}" id="${idB}" value="${validado?p.resultado_b:0}"
-        ${validado?'readonly':''} onfocus="if(!this.readOnly&&this.value=='0')this.value=''" onblur="if(this.value==='')this.value='0'">
+        ${validado||finalizado?'readonly':''} onfocus="if(!this.readOnly&&this.value=='0')this.value=''" onblur="if(this.value==='')this.value='0'">
     </div>
-    <button class="btn-val" id="vb-${p.id}" style="display:${validado?'none':'block'}" onclick="validar('${p.id}','${idA}','${idB}')">✅ Validar resultado</button>
-    <button class="btn-reset" id="rb-${p.id}" style="display:${validado?'block':'none'}" onclick="resetPartido('${p.id}','${idA}','${idB}')">↺ Reiniciar</button>
+    ${finalizado ? '' : `
+      <button class="btn-val" id="vb-${p.id}" style="display:${validado?'none':'block'}" onclick="validar('${p.id}','${idA}','${idB}')">✅ Validar resultado</button>
+      <button class="btn-reset" id="rb-${p.id}" style="display:${validado?'block':'none'}" onclick="resetPartido('${p.id}','${idA}','${idB}')">↺ Reiniciar</button>
+    `}
   </div>`;
 }
 

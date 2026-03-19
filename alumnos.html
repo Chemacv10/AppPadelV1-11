@@ -458,6 +458,7 @@ async function init() {
   // Cargar niveles desde Supabase (compartidos con grupos)
   const cfg = await getConfigMultiple(['niveles']);
   if (cfg.niveles && cfg.niveles.length) _cfgNiveles = cfg.niveles;
+  chipRegistrarLista('niveles', _cfgNiveles);
   actualizarFiltrosNivel();
 
   await Promise.all([cargarGrupos(), cargar()]);
